@@ -8,7 +8,7 @@ if [ -f $OUT/bundle/release/app-release.aab ]; then FILES+=($OUT/bundle/release/
   echo "Durum: ${JOB_STATUS:-?}"
   echo '```'
   for f in build.log apk.log; do [ -f $f ] && { echo "== $f (son 80 satir)"; tail -n 80 $f; }; done
-  [ -f emu.log ] && { echo '== emulator (acilis denemesi)'; head -c 6000 emu.log; }
+  [ -f emu.log ] && { echo '== emulator (acilis denemesi)'; head -c 9000 emu.log; }
   echo '```'
 } > notes.md
 gh release create "build-${RUN_NUMBER}" "${FILES[@]}" --title "Build ${RUN_NUMBER}" --notes-file notes.md
