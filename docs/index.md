@@ -1,6 +1,6 @@
 # CardioLog – Gizlilik Politikası
 
-*Son güncelleme: 13 Aralık 2026*
+*Son güncelleme: 14 Aralık 2026*
 
 CardioLog (Uygulama), tansiyon ve nabız ölçümlerinizi, ilaçlarınızı ve ilaç hatırlatıcılarınızı kaydetmenize yardımcı olan bir uygulamadır. Bu sayfa hangi verilerin nasıl işlendiğini açıklar.
 
@@ -8,9 +8,9 @@ CardioLog (Uygulama), tansiyon ve nabız ölçümlerinizi, ilaçlarınızı ve i
 
 Uygulamaya girdiğiniz tüm bilgiler (profil adı, yaş, cinsiyet, hedef tansiyon değerleri, tansiyon ve nabız ölçümleri, notlar, ilaç adı, dozu ve hatırlatma saatleri) **yalnızca cihazınızdaki yerel depolamada** saklanır. Uygulama bu verileri bir sunucuya göndermez, bizimle, reklam ortaklarıyla veya üçüncü kişilerle paylaşmaz.
 
-## 2. Hesap yoktur; reklamlar gösterilir
+## 2. Hesap isteğe bağlıdır; reklamlar gösterilir
 
-Uygulamayı kullanmak için hesap oluşturmanız veya e-posta vermeniz gerekmez.
+Uygulamayı kullanmak için hesap oluşturmanız gerekmez. İsterseniz Daha, Hesabım bölümünden **Google ile giriş** yapabilirsiniz. Giriş yaparsanız Google hesabınızdan **adınız, e-posta adresiniz ve profil fotoğrafı bağlantınız** alınır ve hizmet sağlayıcımız Supabase üzerinde (Avrupa, Frankfurt) saklanır. Ayrıca şu bilgiler sunucuya gönderilir: son kullanım zamanı, uygulama sürümü, cihaz modeli, kayıtlı profil/ölçüm/ilaç **sayıları** (içerikleri değil), ve varsa abonelik durumu. Bu bilgiler hesabınızı yönetmek, istatistik tutmak, destek vermek ve size duyuru göstermek için kullanılır; reklam amacıyla kullanılmaz ve satılmaz. Hesap bilgilerinize yalnızca uygulama yöneticisi erişebilir. Hesabınızın ve bu bilgilerin silinmesi için onurbalci52@gmail.com adresine yazabilirsiniz.
 
 Uygulamada **Google AdMob** ile banner reklamlar gösterilir. Reklam göstermek için Google; cihazınızın reklam kimliğini, IP adresinden türetilen yaklaşık konumu, cihaz ve uygulama bilgilerini (ör. cihaz modeli, işletim sistemi sürümü, kilitlenme ve performans verileri) kendi gizlilik politikasına göre (policies.google.com/privacy) işleyebilir. Tansiyon, nabız, ilaç ve profil bilgileriniz reklamlarla veya Google ile paylaşılmaz.
 

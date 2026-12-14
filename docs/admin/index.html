@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CardioLog Yönetim</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18223f;--line:#243055;--text:#e8edf8;--mut:#8f9bbd;--acc:#ff4d7d;--acc2:#22d3b0;--warn:#fbbf24;--bad:#f43f5e;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc2)}button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:8px 0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#1e1b4b,#0a0a23);display:grid;place-items:center;border:1px solid var(--line)}
+.btn{background:var(--panel2);border:1px solid var(--line);padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--acc2)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.btn.bad{border-color:var(--bad);color:var(--bad)}.btn.sm{padding:4px 10px;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+nav button{background:transparent;border:1px solid transparent;padding:8px 14px;border-radius:10px;cursor:pointer;color:var(--mut)}
+nav button.on{background:var(--panel);border-color:var(--line);color:var(--text);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h4{margin:0 0 6px;font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:28px;font-weight:800}.sub{color:var(--mut);font-size:12px}
+.sec{margin:18px 0 8px;font-size:16px;font-weight:700}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+tr.row:hover{background:var(--panel2);cursor:pointer}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.bad{color:var(--bad);border-color:var(--bad)}.pill.warn{color:var(--warn);border-color:var(--warn)}
+input[type=text],input[type=search],textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{min-height:90px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:6px}
+.bars div{flex:1;background:linear-gradient(var(--acc),#a855f7);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;padding:2px 6px;border-radius:6px;font-size:11px;white-space:nowrap}
+.login{max-width:420px;margin:12vh auto;text-align:center}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);padding:18px;overflow:auto;transform:translateX(100%);transition:.2s;z-index:5}
+.drawer.on{transform:none}.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:12px 0}.kv span:nth-child(odd){color:var(--mut)}
+.hide{display:none!important}.err{color:var(--bad)}.muted{color:var(--mut)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:9}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div id="loginView" class="login hide">
+    <div class="brand" style="justify-content:center;font-size:26px">❤ CardioLog</div>
+    <p class="muted">Yönetim paneli. Yalnızca yetkili yönetici hesabı giriş yapabilir.</p>
+    <button class="btn pri" id="loginBtn">Google ile giriş yap</button>
+    <p class="err" id="loginErr"></p>
+  </div>
+
+  <div id="mainView" class="hide">
+    <header>
+      <div class="brand"><span class="logo">❤</span> CardioLog Yönetim</div>
+      <div class="row2"><span class="muted" id="who"></span><button class="btn sm" id="refreshBtn">Yenile</button><button class="btn sm" id="logoutBtn">Çıkış</button></div>
+    </header>
+    <nav id="tabs">
+      <button data-t="overview" class="on">Genel bakış</button>
+      <button data-t="users">Kullanıcılar</button>
+      <button data-t="ann">Duyurular</button>
+      <button data-t="revenue">Reklam geliri</button>
+      <button data-t="settings">Ayarlar</button>
+    </nav>
+
+    <section id="t-overview">
+      <div class="grid" id="kpis"></div>
+      <div class="sec">Son 30 gün: yeni kayıtlar</div>
+      <div class="card"><div class="bars" id="barsSignup"></div><div class="sub" id="barsSignupLbl"></div></div>
+      <div class="sec">Son 30 gün: aktif kullanıcılar (son görülme)</div>
+      <div class="card"><div class="bars" id="barsActive"></div><div class="sub" id="barsActiveLbl"></div></div>
+    </section>
+
+    <section id="t-users" class="hide">
+      <div class="row2" style="margin-bottom:10px">
+        <input type="search" id="q" placeholder="E-posta veya ad ara…" style="flex:1;min-width:200px">
+        <select id="filter" style="width:auto"><option value="all">Tümü</option><option value="premium">Premium</option><option value="banned">Engelli</option><option value="active7">Son 7 gün aktif</option></select>
+        <button class="btn sm" id="csvBtn">CSV indir</button>
+      </div>
+      <div class="tablewrap"><table><thead><tr>
+        <th data-s="full_name">Ad</th><th data-s="email">E-posta</th><th data-s="created_at">Kayıt</th><th data-s="last_seen_at">Son görülme</th>
+        <th data-s="measurement_count">Ölçüm</th><th data-s="is_premium">Durum</th></tr></thead><tbody id="utbody"></tbody></table></div>
+      <div class="sub" id="ucount" style="margin-top:6px"></div>
+    </section>
+
+    <section id="t-ann" class="hide">
+      <div class="card">
+        <h4>Yeni duyuru</h4>
+        <input type="text" id="aTitle" placeholder="Başlık" style="margin-bottom:8px">
+        <textarea id="aBody" placeholder="Metin (kullanıcılar uygulamada Hesabım ekranında görür)"></textarea>
+        <div class="row2" style="margin-top:8px"><button class="btn pri" id="aSend">Yayınla</button><span class="muted" id="aMsg"></span></div>
+      </div>
+      <div class="sec">Yayındaki ve geçmiş duyurular</div>
+      <div id="alist"></div>
+    </section>
+
+    <section id="t-revenue" class="hide">
+      <div class="card" id="revCfg"></div>
+      <div class="grid hide" id="revKpis" style="margin-top:12px"></div>
+      <div class="sec hide" id="revSec">Son 30 gün: tahmini kazanç</div>
+      <div class="card hide" id="revBarsCard"><div class="bars" id="revBars"></div><div class="sub" id="revBarsLbl"></div></div>
+    </section>
+
+    <section id="t-settings" class="hide">
+      <div class="card">
+        <h4>Yöneticiler</h4>
+        <div id="admins" class="muted">Yükleniyor…</div>
+        <p class="sub">Yönetici ekleme/çıkarma Supabase panelindeki <code>admins</code> tablosundan yapılır (güvenlik gereği bu sayfadan yapılamaz).</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Bilgi</h4>
+        <p class="muted">Bu panel yalnızca hesap bilgisi, kullanım sayaçları, premium durumu ve duyuruları gösterir. Kullanıcıların sağlık ölçümleri sunucuda tutulmaz.</p>
+        <p class="muted">Premium durumu kullanıcının uygulamasından bildirilir ve Play ile doğrulanmaz. “Doğrulanmış” etiketini yalnızca siz işaretleyebilirsiniz.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer"></aside>
+<div class="toast hide" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const CFG = {
+  SUPABASE_URL: 'https://ukfhvntjmwrtbhikiefk.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_jzsQms7ZqLwzUW73RQ6c-g_IDc5U7Fd',
+  GOOGLE_CLIENT_ID: '',            // AdMob geliri için Google OAuth istemci kimliği (boşsa sekme kapalı)
+  ADMOB_PUBLISHER: 'pub-8120873568118403'
+};
+const sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, {auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD = d => d ? new Date(d).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}) : '—';
+const fmtDay = d => d ? new Date(d).toLocaleDateString('tr-TR') : '—';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');setTimeout(()=>t.classList.add('hide'),2600)}
+let users=[], sortKey='created_at', sortDir=-1, current=null;
+
+async function boot(){
+  const {data:{session}} = await sb.auth.getSession();
+  if(!session) return show('login');
+  const {data:isAdmin,error} = await sb.rpc('is_admin');
+  if(error || !isAdmin){ await sb.auth.signOut(); $('#loginErr').textContent='Bu hesap yönetici olarak yetkilendirilmemiş: '+(session.user.email||''); return show('login'); }
+  $('#who').textContent = session.user.email; show('main'); await loadAll();
+}
+function show(v){ $('#loginView').classList.toggle('hide',v!=='login'); $('#mainView').classList.toggle('hide',v!=='main'); }
+$('#loginBtn').onclick = ()=> sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+$('#logoutBtn').onclick = async()=>{await sb.auth.signOut();location.reload()};
+$('#refreshBtn').onclick = ()=>loadAll().then(()=>toast('Yenilendi'));
+$$('#tabs button').forEach(b=>b.onclick=()=>{ $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); ['overview','users','ann','revenue','settings'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t)); if(b.dataset.t==='revenue') initRevenue(); if(b.dataset.t==='settings') loadAdmins(); });
+
+async function loadAll(){ await Promise.all([loadOverview(),loadUsers(),loadAnn()]); }
+
+function bars(el,lblEl,rows){
+  const days=[]; for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));}
+  const map=Object.fromEntries((rows||[]).map(r=>[r.d,Number(r.c)])); const vals=days.map(d=>map[d]||0); const mx=Math.max(1,...vals);
+  el.innerHTML=days.map((d,i)=>`<div style="height:${Math.max(2,vals[i]/mx*100)}%" data-t="${fmtDay(d)}: ${vals[i]}"></div>`).join('');
+  lblEl.textContent=`${fmtDay(days[0])} – ${fmtDay(days[29])} · toplam ${vals.reduce((a,b)=>a+b,0)}`;
+}
+async function loadOverview(){
+  const {data,error}=await sb.rpc('admin_overview'); if(error){toast('Hata: '+error.message);return}
+  const k=[['Toplam kullanıcı',data.total_users,''],['Yeni (7 gün)',data.new_7d,`30 gün: ${data.new_30d}`],['Aktif (24 saat)',data.active_1d,`7 gün: ${data.active_7d} · 30 gün: ${data.active_30d}`],
+    ['Premium',data.premium,`doğrulanmış: ${data.premium_verified}`],['Engelli',data.banned,''],['Toplam ölçüm',data.measurements,'kullanıcı bildirimi'],['İlaç kaydı',data.medications,'aktif']];
+  $('#kpis').innerHTML=k.map(([a,b,c])=>`<div class="card"><h4>${a}</h4><div class="big">${Number(b).toLocaleString('tr-TR')}</div><div class="sub">${c}</div></div>`).join('');
+  bars($('#barsSignup'),$('#barsSignupLbl'),data.signups_by_day); bars($('#barsActive'),$('#barsActiveLbl'),data.active_by_day);
+}
+async function loadUsers(){
+  const {data,error}=await sb.from('profiles').select('*').order('created_at',{ascending:false}).limit(5000);
+  if(error){toast('Hata: '+error.message);return} users=data||[]; renderUsers();
+}
+function status(u){ const a=[]; if(u.is_banned)a.push('<span class="pill bad">engelli</span>'); const pr=u.is_premium&&(!u.premium_until||new Date(u.premium_until)>new Date()); if(pr)a.push(`<span class="pill ${u.purchase_verified?'ok':'warn'}">${u.purchase_verified?'premium ✓':'premium ?'}</span>`); return a.join(' ')||'<span class="muted">—</span>'}
+function renderUsers(){
+  const q=$('#q').value.trim().toLowerCase(), f=$('#filter').value;
+  let rows=users.filter(u=>!q||(u.email||'').toLowerCase().includes(q)||(u.full_name||'').toLowerCase().includes(q));
+  if(f==='premium')rows=rows.filter(u=>u.is_premium); if(f==='banned')rows=rows.filter(u=>u.is_banned); if(f==='active7')rows=rows.filter(u=>new Date(u.last_seen_at)>Date.now()-7*864e5);
+  rows.sort((a,b)=>{const x=a[sortKey],y=b[sortKey]; return (x>y?1:x<y?-1:0)*sortDir});
+  $('#utbody').innerHTML=rows.map(u=>`<tr class="row" data-id="${u.id}"><td>${esc(u.full_name||'—')}</td><td>${esc(u.email)}</td><td>${fmtDay(u.created_at)}</td><td>${fmtD(u.last_seen_at)}</td><td>${u.measurement_count}</td><td>${status(u)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Kullanıcı yok</td></tr>';
+  $('#ucount').textContent=`${rows.length} / ${users.length} kullanıcı`;
+  $$('#utbody tr.row').forEach(tr=>tr.onclick=()=>openUser(tr.dataset.id));
+}
+$('#q').oninput=renderUsers; $('#filter').onchange=renderUsers;
+$$('th[data-s]').forEach(th=>th.onclick=()=>{ if(sortKey===th.dataset.s)sortDir*=-1; else{sortKey=th.dataset.s;sortDir=-1} renderUsers(); });
+$('#csvBtn').onclick=()=>{ const h=['email','full_name','created_at','last_seen_at','measurement_count','medication_count','is_premium','is_banned','app_version','device']; const csv=[h.join(',')].concat(users.map(u=>h.map(k=>`"${String(u[k]??'').replace(/"/g,'""')}"`).join(','))).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='cardiolog-kullanicilar.csv'; a.click(); };
+
+function openUser(id){
+  current=users.find(u=>u.id===id); const u=current; const d=$('#drawer');
+  d.innerHTML=`<div class="row2" style="justify-content:space-between"><b style="font-size:18px">${esc(u.full_name||u.email)}</b><button class="btn sm" id="dClose">Kapat</button></div>
+  <div class="muted">${esc(u.email)}</div>
+  <div class="kv"><span>Kayıt</span><span>${fmtD(u.created_at)}</span><span>Son görülme</span><span>${fmtD(u.last_seen_at)}</span>
+  <span>Sürüm</span><span>${esc(u.app_version||'—')}</span><span>Cihaz</span><span>${esc(u.device||'—')}</span>
+  <span>Profil / Ölçüm / İlaç</span><span>${u.profile_count} / ${u.measurement_count} / ${u.medication_count}</span>
+  <span>Satın alma</span><span>${esc(u.purchase_product||'—')}</span><span>Premium bitiş</span><span>${fmtDay(u.premium_until)}</span></div>
+  <label class="muted">Not</label><textarea id="dNote">${esc(u.note||'')}</textarea>
+  <div class="row2" style="margin-top:10px"><label><input type="checkbox" id="dPrem" ${u.is_premium?'checked':''}> Premium</label><label><input type="checkbox" id="dVer" ${u.purchase_verified?'checked':''}> Doğrulandı</label></div>
+  <div class="row2" style="margin-top:6px"><label class="muted">Premium bitiş</label><input type="text" id="dUntil" value="${u.premium_until?u.premium_until.slice(0,10):''}" placeholder="YYYY-AA-GG" style="width:150px"></div>
+  <div class="row2" style="margin-top:14px"><button class="btn pri" id="dSave">Kaydet</button><button class="btn ${u.is_banned?'':'bad'}" id="dBan">${u.is_banned?'Engeli kaldır':'Kullanıcıyı engelle'}</button></div>`;
+  d.classList.add('on'); $('#dClose').onclick=()=>d.classList.remove('on');
+  $('#dSave').onclick=()=>saveUser({note:$('#dNote').value||null,is_premium:$('#dPrem').checked,purchase_verified:$('#dVer').checked,premium_until:$('#dUntil').value?new Date($('#dUntil').value).toISOString():null});
+  $('#dBan').onclick=()=>{ if(!u.is_banned && !confirm('Bu kullanıcı engellensin mi?')) return; saveUser({is_banned:!u.is_banned}); };
+}
+async function saveUser(patch){
+  const {error}=await sb.from('profiles').update(patch).eq('id',current.id); if(error)return toast('Hata: '+error.message);
+  toast('Kaydedildi'); $('#drawer').classList.remove('on'); await loadUsers(); loadOverview();
+}
+
+async function loadAnn(){
+  const {data,error}=await sb.from('announcements').select('*').order('created_at',{ascending:false}); if(error)return toast('Hata: '+error.message);
+  $('#alist').innerHTML=(data||[]).map(a=>`<div class="card" style="margin-bottom:10px"><div class="row2" style="justify-content:space-between"><b>${esc(a.title)}</b><span class="pill ${a.active?'ok':''}">${a.active?'yayında':'kapalı'}</span></div><div style="margin:6px 0;white-space:pre-wrap">${esc(a.body)}</div><div class="sub">${fmtD(a.created_at)} · ${esc(a.created_by||'')}</div><div class="row2" style="margin-top:8px"><button class="btn sm" data-tg="${a.id}" data-v="${a.active}">${a.active?'Yayından kaldır':'Yeniden yayınla'}</button><button class="btn sm bad" data-del="${a.id}">Sil</button></div></div>`).join('')||'<div class="muted">Duyuru yok</div>';
+  $$('[data-tg]').forEach(b=>b.onclick=async()=>{await sb.from('announcements').update({active:b.dataset.v!=='true'}).eq('id',b.dataset.tg);loadAnn()});
+  $$('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Duyuru silinsin mi?')){await sb.from('announcements').delete().eq('id',b.dataset.del);loadAnn()}});
+}
+$('#aSend').onclick=async()=>{
+  const title=$('#aTitle').value.trim(), body=$('#aBody').value.trim(); if(!title||!body)return $('#aMsg').textContent='Başlık ve metin gerekli';
+  const {data:{session}}=await sb.auth.getSession();
+  const {error}=await sb.from('announcements').insert({title,body,created_by:session.user.email}); if(error)return $('#aMsg').textContent='Hata: '+error.message;
+  $('#aTitle').value='';$('#aBody').value='';$('#aMsg').textContent='Yayınlandı'; loadAnn();
+};
+
+async function loadAdmins(){ const {data}=await sb.from('admins').select('email'); $('#admins').innerHTML=(data||[]).map(a=>`<div>${esc(a.email)}</div>`).join('')||'—'; }
+
+// ---- AdMob geliri (Google OAuth + AdMob API) ----
+let admobToken=null;
+function initRevenue(){
+  const c=$('#revCfg');
+  if(!CFG.GOOGLE_CLIENT_ID){ c.innerHTML=`<h4>AdMob bağlantısı kurulmadı</h4><p class="muted">Gelir özeti için bir Google OAuth istemci kimliği gerekir (<code>GOOGLE_CLIENT_ID</code>). Kurulana kadar gelirinizi <a target="_blank" rel="noopener" href="https://apps.admob.com/v2/home">AdMob panelinde</a> görebilirsiniz.</p>`; return; }
+  c.innerHTML=`<h4>AdMob (${esc(CFG.ADMOB_PUBLISHER)})</h4><div class="row2"><button class="btn pri" id="admobBtn">AdMob'a bağlan ve raporu getir</button><span class="muted" id="admobMsg"></span></div>`;
+  $('#admobBtn').onclick=()=>{ const tc=google.accounts.oauth2.initTokenClient({client_id:CFG.GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/admob.readonly',callback:r=>{ if(r.error)return $('#admobMsg').textContent='Hata: '+r.error; admobToken=r.access_token; fetchAdmob(); }}); tc.requestAccessToken(); };
+}
+async function fetchAdmob(){
+  $('#admobMsg').textContent='Yükleniyor…';
+  const end=new Date(), start=new Date(Date.now()-29*864e5); const d=x=>({year:x.getFullYear(),month:x.getMonth()+1,day:x.getDate()});
+  const body={reportSpec:{dateRange:{startDate:d(start),endDate:d(end)},dimensions:['DATE'],metrics:['ESTIMATED_EARNINGS','IMPRESSIONS','CLICKS','AD_REQUESTS'],localizationSettings:{currencyCode:'TRY'}}};
+  const r=await fetch(`https://admob.googleapis.com/v1/accounts/${CFG.ADMOB_PUBLISHER}/networkReport:generate`,{method:'POST',headers:{Authorization:'Bearer '+admobToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) return $('#admobMsg').textContent='AdMob hatası: '+r.status+' '+(await r.text()).slice(0,200);
+  const arr=await r.json(); const rows=arr.filter(x=>x.row).map(x=>x.row);
+  let earn=0,imp=0,clk=0,req=0; const per={};
+  rows.forEach(x=>{const dd=x.dimensionValues.DATE.value; const e=Number(x.metricValues.ESTIMATED_EARNINGS?.microsValue||0)/1e6; earn+=e; imp+=Number(x.metricValues.IMPRESSIONS?.integerValue||0); clk+=Number(x.metricValues.CLICKS?.integerValue||0); req+=Number(x.metricValues.AD_REQUESTS?.integerValue||0); per[`${dd.slice(0,4)}-${dd.slice(4,6)}-${dd.slice(6,8)}`]=e;});
+  const k=[['Tahmini kazanç (30 gün)',earn.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})],['Gösterim',imp.toLocaleString('tr-TR')],['Tıklama',clk.toLocaleString('tr-TR')],['Reklam isteği',req.toLocaleString('tr-TR')],['Tıklama oranı',imp?(clk/imp*100).toFixed(2)+'%':'—']];
+  $('#revKpis').innerHTML=k.map(([a,b])=>`<div class="card"><h4>${a}</h4><div class="big" style="font-size:22px">${b}</div></div>`).join('');
+  ['revKpis','revSec','revBarsCard'].forEach(i=>$('#'+i).classList.remove('hide'));
+  const days=[];for(let i=29;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push(x.toISOString().slice(0,10))}
+  const vals=days.map(x=>per[x]||0),mx=Math.max(0.0001,...vals);
+  $('#revBars').innerHTML=days.map((x,i)=>`<div style="height:${Math.max(2,vals[i]/mx*100)}%" data-t="${fmtDay(x)}: ${vals[i].toFixed(2)} ₺"></div>`).join('');
+  $('#revBarsLbl').textContent='AdMob tahmini değerlerdir; kesin ödeme AdMob raporundadır.'; $('#admobMsg').textContent='';
+}
+sb.auth.onAuthStateChange((e)=>{ if(e==='SIGNED_IN') boot(); });
+boot();
+</script>
+</body>
+</html>
