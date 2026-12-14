@@ -1,6 +1,9 @@
 name: android-aab
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build.yml', 'CardioLog.zip']
 permissions:
   contents: write
 jobs:
@@ -21,6 +24,7 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-      - run: gh release create "aab-${{ github.run_number }}" src/android/app/build/outputs/bundle/release/app-release.aab --title "AAB ${{ github.run_number }}" --notes "Signed release bundle"
+      - run: cd src/android && ./gradlew assembleRelease --no-daemon -q
+      - run: cp src/android/app/build/outputs/apk/release/app-release.apk CardioLog.apk && gh release create "aab-${{ github.run_number }}" CardioLog.apk src/android/app/build/outputs/bundle/release/app-release.aab --title "AAB ${{ github.run_number }}" --notes "CardioLog.apk (telefona kurulum) ve app-release.aab (Play yukleme)"
         env:
           GH_TOKEN: ${{ github.token }}
