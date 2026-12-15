@@ -106,3 +106,13 @@ revoke all on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated;
 revoke all on function public.handle_new_user() from public, anon, authenticated;
 revoke all on function public.profiles_guard() from public, anon, authenticated;
+
+-- Kullanıcı kendi hesabını silebilir (Play hesap silme politikası). profiles satırı cascade ile silinir.
+create or replace function public.delete_my_account() returns void
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  delete from auth.users where id = auth.uid();
+end $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
