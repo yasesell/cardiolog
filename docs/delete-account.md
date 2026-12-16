@@ -11,7 +11,7 @@ Hesabınız, adınız, e-posta adresiniz, profil fotoğrafı bağlantınız ve s
 
 ## E-posta ile
 
-Uygulamaya erişemiyorsanız, hesapta kullandığınız Google e-posta adresinden **onurbalci52@gmail.com** adresine "Hesap silme" konulu bir e-posta gönderin. Talebiniz en geç 30 gün içinde yerine getirilir.
+Uygulamaya erişemiyorsanız, hesapta kullandığınız Google e-posta adresinden **destek@kodlune.com** adresine "Hesap silme" konulu bir e-posta gönderin. Talebiniz en geç 30 gün içinde yerine getirilir.
 
 ## Cihazınızdaki veriler
 

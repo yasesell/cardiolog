@@ -10,7 +10,7 @@ Uygulamaya girdiğiniz tüm bilgiler (profil adı, yaş, cinsiyet, hedef tansiyo
 
 ## 2. Hesap isteğe bağlıdır; reklamlar gösterilir
 
-Uygulamayı kullanmak için hesap oluşturmanız gerekmez. İsterseniz Daha, Hesabım bölümünden **Google ile giriş** yapabilirsiniz. Giriş yaparsanız Google hesabınızdan **adınız, e-posta adresiniz ve profil fotoğrafı bağlantınız** alınır ve hizmet sağlayıcımız Supabase üzerinde (Avrupa, Frankfurt) saklanır. Ayrıca şu bilgiler sunucuya gönderilir: son kullanım zamanı, uygulama sürümü, cihaz modeli, kayıtlı profil/ölçüm/ilaç **sayıları** (içerikleri değil), ve varsa abonelik durumu. Bu bilgiler hesabınızı yönetmek, istatistik tutmak, destek vermek ve size duyuru göstermek için kullanılır; reklam amacıyla kullanılmaz ve satılmaz. Hesap bilgilerinize yalnızca uygulama yöneticisi erişebilir. Hesabınızı uygulama içinden (Daha, Hesabım, Hesabımı sil) anında silebilirsiniz; ayrıntılar için [Hesap ve veri silme](delete-account) sayfasına bakın veya onurbalci52@gmail.com adresine yazabilirsiniz.
+Uygulamayı kullanmak için hesap oluşturmanız gerekmez. İsterseniz Daha, Hesabım bölümünden **Google ile giriş** yapabilirsiniz. Giriş yaparsanız Google hesabınızdan **adınız, e-posta adresiniz ve profil fotoğrafı bağlantınız** alınır ve hizmet sağlayıcımız Supabase üzerinde (Avrupa, Frankfurt) saklanır. Ayrıca şu bilgiler sunucuya gönderilir: son kullanım zamanı, uygulama sürümü, cihaz modeli, kayıtlı profil/ölçüm/ilaç **sayıları** (içerikleri değil), ve varsa abonelik durumu. Bu bilgiler hesabınızı yönetmek, istatistik tutmak, destek vermek ve size duyuru göstermek için kullanılır; reklam amacıyla kullanılmaz ve satılmaz. Hesap bilgilerinize yalnızca uygulama yöneticisi erişebilir. Hesabınızı uygulama içinden (Daha, Hesabım, Hesabımı sil) anında silebilirsiniz; ayrıntılar için [Hesap ve veri silme](delete-account) sayfasına bakın veya destek@kodlune.com adresine yazabilirsiniz.
 
 Uygulamada **Google AdMob** ile banner reklamlar gösterilir. Reklam göstermek için Google; cihazınızın reklam kimliğini, IP adresinden türetilen yaklaşık konumu, cihaz ve uygulama bilgilerini (ör. cihaz modeli, işletim sistemi sürümü, kilitlenme ve performans verileri) kendi gizlilik politikasına göre (policies.google.com/privacy) işleyebilir. Tansiyon, nabız, ilaç ve profil bilgileriniz reklamlarla veya Google ile paylaşılmaz.
 
@@ -54,4 +54,4 @@ Bu politika güncellenirse yeni sürüm bu sayfada yayımlanır ve yukarıdaki t
 
 ## 10. İletişim
 
-Sorularınız için: onurbalci52@gmail.com
+Sorularınız için: destek@kodlune.com
