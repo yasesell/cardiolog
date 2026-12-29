@@ -25,6 +25,14 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - name: Xcode 26 seç
+        shell: bash
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] || { echo "::error::Xcode 26 bulunamadı"; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version; swift --version
       - run: mkdir src && unzip -q CardioLog.zip -d src
       - shell: bash
         run: bash src/ci/ios-build.sh 2>&1 | tee ios-build.log
@@ -47,3 +55,4 @@ jobs:
 # trigger 1798532760
 # trigger 1798533553
 # trigger 1798534092
+# trigger 1798534919
